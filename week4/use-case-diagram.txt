@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+
+actor "Reporter" as R
+actor "Admin" as A
+actor "Technician" as T
+
+rectangle "CampusFix" {
+  usecase "Register Account" as UC12
+  usecase "Report a Fault" as UC1
+  usecase "View Ticket Status" as UC2
+  usecase "Re-open Ticket" as UC3
+  usecase "View Open Tickets" as UC4
+  usecase "Triage Ticket" as UC5
+  usecase "Assign Technician" as UC6
+  usecase "Update Ticket Status" as UC7
+  usecase "Add Note" as UC8
+  usecase "Resolve Ticket" as UC9
+  usecase "Close Ticket" as UC10
+  usecase "View Dashboard and Filters" as UC11
+}
+
+R -- UC12
+R -- UC1
+R -- UC2
+R -- UC3
+A -- UC12
+A -- UC4
+A -- UC5
+A -- UC6
+A -- UC8
+A -- UC10
+A -- UC11
+T -- UC12
+T -- UC7
+T -- UC8
+T -- UC9
+@enduml
