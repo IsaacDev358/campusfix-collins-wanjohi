@@ -1,3 +1,10 @@
+**Course:** ICS 2314 Software Engineering
+
+**Name:** Collins Wanjohi
+
+**Registration No.:** SCT 253-032/2023
+
+
 # Week 4 — Use-Case Model
 
 ![Use-case diagram](use-case-diagram.png)

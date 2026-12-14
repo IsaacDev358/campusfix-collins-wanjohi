@@ -1,9 +1,13 @@
 # Software Requirements Specification (SRS)
 
 **Project:** CampusFix
-**Version:** 1.3
-**Date:** September 2026
-**Author:** Collins Wanjohi
+**Course:** ICS 2314 Software Engineering
+
+**Name:** Collins Wanjohi
+
+**Registration No.:** SCT 253-032/2023
+
+**Deliverable:** Week 3, SRS Draft
 
 ## 1. Introduction
 
