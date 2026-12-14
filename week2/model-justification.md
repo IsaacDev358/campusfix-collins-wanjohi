@@ -1,8 +1,11 @@
 # CampusFix: Process Model Justification and Project Plan
 
 **Course:** ICS 2314 Software Engineering
+
 **Name:** Collins Wanjohi
+
 **Registration No.:** SCT 253-032/2023
+
 **Deliverable:** Week 2, Process Model Justification
 
 ---
@@ -49,9 +52,49 @@ I chose the **Incremental model**. I gather the requirements and plan the overal
 
 **Feedback may be thin if only the lecturer reviews my work.** *What I will do:* check each increment against acceptance criteria written in the SRS, and ask for feedback at fixed points.
 
-## Week-by-week plan through Week 5
+# Project Plan: CampusFix
 
-| Week | What I will do | Deliverable | Done when |
-|------|----------------|-------------|-----------|
-| 4 | Write the requirements and draft the SRS (functional and non-functional). Identify the actors from the four stakeholder groups and write use cases for the report-to-close workflow. Prioritise the requirements and group them into increments. | Draft SRS, use case descriptions and diagram, and an increment plan | Every step of the workflow has at least one requirement and one use case, and every requirement is assigned to an increment |
-| 5 | Finalise the SRS. Design the architecture and draw the main UML diagrams (for example class and sequence). Set up the repo structure and README. Write acceptance criteria for Increment 1. | Final SRS, architecture description, UML diagrams and Increment 1 plan, all committed to the repo | The documents agree with each other, are committed to the repo, and Increment 1 is ready to start coding |
+## 1. Project Objectives
+Deliver a working prototype of CampusFix that demonstrates a full professional software engineering process, from requirements to maintenance, by Week 14.
+
+## 2. Phases and Milestones
+
+### Phase 1: Inception & Specification (Weeks 1–3)
+*   **Week 1:** Define problem statement, identify stakeholders, and set up repository.
+*   **Week 2:** Justify software process model (Incremental) and create project plan.
+*   **Week 3:** Draft Software Requirements Specification (SRS).
+
+### Phase 2: Design (Weeks 4–5)
+*   **Week 4:** Create use-case model, UML class diagrams, and sequence diagrams.
+*   **Week 5:** Define system architecture and complete individual prototype foundation.
+
+### Phase 3: Implementation – Increment 1 (Weeks 6–7)
+*   **Week 6:** Implement fault reporting and logging (Increment 1).
+*   **Week 7:** **Team Formation.** Merge individual work with team members; integrate reporting module into team codebase.
+
+### Phase 4: Implementation – Increment 2 (Weeks 8–9)
+*   **Week 8:** Implement triage and assignment features (Increment 2).
+*   **Week 9:** Implement progress updates and resolution workflow (Increment 3).
+
+### Phase 5: Implementation – Increment 3 (Weeks 10–11)
+*   **Week 10:** Implement administrative views and dashboards (Increment 4).
+*   **Week 11:** Integrate all increments; perform system-wide testing.
+
+### Phase 6: Verification & Validation (Weeks 12–13)
+*   **Week 12:** Finalize testing evidence (unit, integration, and E2E tests). Update quality plan.
+*   **Week 13:** Respond to "real change request" with refactoring evidence; finalize technical documentation.
+
+### Phase 7: Closure (Week 14)
+*   **Week 14:** Final presentation and individual defense. Submit all documentation and code.
+
+## 3. Risk Management
+| Risk | Mitigation |
+| --- | --- |
+| Scope creep | Strictly adhere to the SRS; log all changes as "future work." |
+| Team integration issues | Maintain clean, modular code and up-to-date documentation during Weeks 1–5. |
+| Technical debt | Write tests alongside code in each increment; refactor weekly. |
+
+## 4. Configuration Management
+- **Branching:** `main` for stable releases; `feature/<name>` for development.
+- **Version Control:** Git with meaningful commit messages and Pull Requests for all merges.
+- **Documentation:** All deliverables stored in `week1/` through `week14/` folders.
