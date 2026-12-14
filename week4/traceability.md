@@ -1,10 +1,8 @@
 # Traceability — Use Cases ↔ Requirements
 
-**Project:** CampusFix — Week 4
-
 ## Part A. Use case → requirement(s)
 
-| Use case | Requirement(s) satisfied |
+| Use case | Requirement(s) |
 | --- | --- |
 | UC-01 Report a Fault | FR-01, FR-02, FR-03 |
 | UC-02 View Ticket Status | FR-11 |
@@ -18,23 +16,25 @@
 | UC-10 Close Ticket | FR-09 |
 | UC-11 View Dashboard and Filters | FR-04, FR-11, FR-12 |
 | UC-12 Register Account | FR-13 |
+| UC-13 Manage User Roles | FR-14 |
 
 ## Part B. Requirement → use case(s)
 
-| Requirement | Use case(s) covering it | Covered? |
+| Requirement | Use case(s) | Covered? |
 | --- | --- | --- |
-| FR-01 Submit report (location, category, description) | UC-01 | ✅ |
+| FR-01 Report by logged-in user (location, category, description) | UC-01 | ✅ |
 | FR-02 Unique ID and timestamp | UC-01 | ✅ |
 | FR-03 Max 5 photos, 5MB each | UC-01 | ✅ |
 | FR-04 Open-ticket list, sorted by date | UC-04, UC-11 | ✅ |
 | FR-05 Assign priority | UC-05 | ✅ |
-| FR-06 Assign technician; "Unassigned" until then | UC-06 | ✅ |
+| FR-06 Assign technician; Unassigned until then | UC-06 | ✅ |
 | FR-07 Technician updates status | UC-07, UC-09 | ✅ |
 | FR-08 Public notes | UC-08 | ✅ |
 | FR-09 No closure without Resolved | UC-09, UC-10 | ✅ |
 | FR-10 Re-open on dispute | UC-03 | ✅ |
 | FR-11 Elapsed time in hours/days | UC-02, UC-11 | ✅ |
-| FR-12 Recurrence = 3+ tickets, same normalised location + category → High | UC-05, UC-11 | ✅ |
-| FR-13 Authentication and role assignment *(added in v1.2 — see week4 README)* | UC-12 | ✅ |
+| FR-12 Recurrence = 3+ same normalised location + category → High | UC-05, UC-11 | ✅ |
+| FR-13 Authentication and role storage | UC-12, UC-13 | ✅ |
+| FR-14 Reporter by default; Admin-only role changes *(added v1.3)* | UC-13 | ✅ |
 
-Every requirement is covered by at least one use case; no orphans in either direction.
+Both directions are complete; no orphans.

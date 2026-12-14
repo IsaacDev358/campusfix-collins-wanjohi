@@ -1,14 +1,9 @@
 # Software Requirements Specification (SRS)
 
-**Course:** ICS 2314 Software Engineering
-
-**Name:** Collins Wanjohi
-
-**Registration No.:** SCT 253-032/2023
-
-**Deliverable:** Week 3, SRS Draft
-
----
+**Project:** CampusFix
+**Version:** 1.3
+**Date:** September 2026
+**Author:** Collins Wanjohi
 
 ## 1. Introduction
 
@@ -22,7 +17,7 @@ CampusFix is a web-based application that supports the full lifecycle of a facil
 
 ### 1.3 Definitions
 - **Ticket:** A unique record of a reported fault.
-- **Triage:** The process of assessing a ticket's priority and categorizing it.
+- **Triage:** The process of assessing a ticket’s priority and categorizing it.
 - **Recurring Fault:** Three or more tickets sharing the same location and category.
 - **Increment:** A small, functional slice of the system built sequentially (see Week 2 Process Model).
 
@@ -46,7 +41,7 @@ CampusFix is a web-based application that supports the full lifecycle of a facil
 ### 3.1 Module 1: Fault Reporting (Increment 1)
 | ID | Requirement | Priority |
 | --- | --- | --- |
-| **FR-01** | The system shall allow any user to submit a fault report. The report must include: **Location** (a free-text field, e.g., "Lab 101, Building A"), **Category** (e.g., Electrical, Plumbing, Furniture), and **Description** (a brief text summary). | High |
+| **FR-01** | The system shall allow any registered, logged-in user to submit a fault report. The report must include: **Location** (a free-text field, e.g., "Lab 101, Building A"), **Category** (e.g., Electrical, Plumbing, Furniture), and **Description** (a brief text summary). | High |
 | **FR-02** | The system shall assign a unique Ticket ID and timestamp to every report automatically. | High |
 | **FR-03** | The system shall allow users to attach a maximum of **5 photos** per report, with each file under **5MB**. Uploads exceeding these limits shall be rejected with a clear error message. | Medium |
 
@@ -70,6 +65,12 @@ CampusFix is a web-based application that supports the full lifecycle of a facil
 | --- | --- | --- |
 | **FR-11** | The system shall display the elapsed time since a ticket was opened, formatted in **hours and days** (e.g., "26 hours" / "3 days") for readability. | Medium |
 | **FR-12** | The system shall identify recurring faults as **3 or more tickets sharing the same location and category**, and shall escalate such tickets to **High priority** automatically for Admin review. | Low |
+
+### 3.5 Module 5: Account Management (Increment 5)
+| ID | Requirement | Priority |
+| --- | --- | --- |
+| **FR-13** | The system shall authenticate users and store a role (Reporter, Admin, Technician) controlling what each may do. | High |
+| **FR-14** | The system shall assign every new account the Reporter role by default; only an Admin may change a user's role. | High |
 
 ## 4. Non-Functional Requirements
 
@@ -102,3 +103,8 @@ CampusFix is a web-based application that supports the full lifecycle of a facil
 | D-08 | Recurring = 3+ tickets, same location + category, auto-escalate to High priority | Turns repeated complaints into a visible signal that justifies attention. |
 | D-09 | Flask-Bcrypt for password hashing | Standard, well-documented Flask extension. |
 | D-10 | Mobile-first design | Reporters are mostly students on phones; the reporting flow must work there first. |
+| D-11 | Added FR-13 authentication | Week 4 diagram exposed that UC-12 traced to no requirement; NFR-03 covered hashing only. |
+| D-12 | Reporting requires a logged-in account | Anonymous reports cannot satisfy NFR-07 audit attribution or FR-13 role checks. |
+| D-13 | Default Reporter role; Admin-only promotion | Prevents privilege escalation via self-registration; protects NFR-04. |
+| D-14 | Admin-only closure; re-open as the safety valve | A reporter-confirmation step adds a waiting state the prototype does not need. |
+| D-15 | Re-open retains technician and priority | The assigned technician already has context; wiping it forces pointless re-triage. |

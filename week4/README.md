@@ -1,5 +1,3 @@
-Full Name: Collins Wanjohi
-Admission Number: SCT 253-032/2023
 # Week 4 — Use-Case Model
 
 ![Use-case diagram](use-case-diagram.png)
@@ -11,6 +9,8 @@ Drawing the diagram exposed three concrete weaknesses in my Week 3 requirements.
 ## Changes made to week3/srs-draft.md
 
 - **Added FR-13:** the system shall authenticate users and store a role (Reporter, Admin, Technician) controlling what each may do. Reason: UC-12 needed a requirement to trace to.
-- **Renumbered nothing else;** FR-01 to FR-12 were unchanged, so all earlier traceability in week3 remains valid.
+- **Added FR-14 and use case UC-13 "Manage User Roles":** settling design decision D-13 (Admin-only role promotion) showed that without this, anyone could self-register as an Admin, defeating NFR-04. This is the one diagram change this week.
+- **Reworded FR-01:** reporting now requires a logged-in account (D-12), so audit entries always name an actor.
+- FR-02 to FR-12 are unchanged, so all earlier traceability in week3 remains valid.
 
-Both changes are recorded in the SRS v1.2 Decision Log.
+All changes are recorded in the SRS v1.3 Decision Log.

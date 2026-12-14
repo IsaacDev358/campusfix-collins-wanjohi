@@ -7,6 +7,7 @@ actor "Technician" as T
 
 rectangle "CampusFix" {
   usecase "Register Account" as UC12
+  usecase "Manage User Roles" as UC13
   usecase "Report a Fault" as UC1
   usecase "View Ticket Status" as UC2
   usecase "Re-open Ticket" as UC3
@@ -25,6 +26,7 @@ R -- UC1
 R -- UC2
 R -- UC3
 A -- UC12
+A -- UC13
 A -- UC4
 A -- UC5
 A -- UC6
