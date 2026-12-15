@@ -1,0 +1,63 @@
+@startuml CampusFix Architecture
+
+title CampusFix Architecture — Layered (Hexagonal) Pattern
+
+' Legend
+legend right
+  | Component (solid box) = part of CampusFix
+  | <<external>> (dashed box) = outside CampusFix
+  | Arrow label = data or request flowing between components
+endlegend
+
+' External systems
+package "External Systems" <<external>> {
+  [University Administration] as AdminExt
+  [MySQL Database] as MySQL
+}
+
+' Presentation Layer
+package "Presentation Layer" {
+  [Web Browser] as Browser
+  [HTML Templates + CSS] as Templates
+}
+
+' Business Logic Layer
+package "Business Logic Layer" {
+  [Auth Component] as Auth
+  [Reporting Component] as Reporting
+  [Triage Component] as Triage
+  [Ticket Update Component] as TicketUpdate
+  [Admin Views Component] as AdminViews
+  [User Management Component] as UserMgmt
+}
+
+' Data Access Layer
+package "Data Access Layer" {
+  [Database Component] as DB
+}
+
+' Actor relationships
+[BROWSER] --> [HTML Templates + CSS] : HTTP request (GET/POST)
+[HTML Templates + CSS] --> [Auth Component] : login credentials
+[HTML Templates + CSS] --> [Reporting Component] : fault report data
+[HTML Templates + CSS] --> [Triage Component] : ticket list request
+[HTML Templates + CSS] --> [Ticket Update Component] : status update
+[HTML Templates + CSS] --> [Admin Views Component] : dashboard request
+[HTML Templates + CSS] --> [User Management Component] : role change request
+
+' Business Logic to Data Access
+[Auth Component] --> [Database Component] : user query (SQL)
+[Reporting Component] --> [Database Component] : insert ticket (SQL)
+[Triage Component] --> [Database Component] : update ticket (SQL)
+[Ticket Update Component] --> [Database Component] : update ticket (SQL)
+[Admin Views Component] --> [Database Component] : select tickets (SQL)
+[User Management Component] --> [Database Component] : update role (SQL)
+
+' Data Access to External
+[Database Component] --> [MySQL] : persistent storage
+
+' External stakeholder
+[Admin Views Component] --> [University Administration] : summary reports (PDF/CSV)
+
+@enduml
+
